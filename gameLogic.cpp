@@ -38,9 +38,15 @@ void init() {
     SetTextureWrap(bgTexture, TEXTURE_WRAP_REPEAT);
 
     snakeTexture = loadCompiledTexture(".png",vinomoose_png_data,vinomoose_png_size);
+    for (int i=0;i<8;i++) {
+        for (int j=0;j<11;j++) {
+            enemies.emplace_back(Snake((float)(400+100*i),(float)(80+50*j)));
+        }
+    }
 
-    enemies.emplace_back(Snake(400,100));
 }
+
+
 
 //remember the screen resolution of the arcade cabinet is: 1280x1024
 //the window will fill your screen, but we want to ensure that gameplay fits the target screen

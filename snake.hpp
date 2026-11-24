@@ -8,7 +8,7 @@ struct Snake {
     Rectangle body;
     float startX;
     float startY;
-    double startT;
+    float time=0;
 
     static constexpr float W = 100.0;
     static constexpr float H = 100.0;
@@ -17,7 +17,6 @@ struct Snake {
         body = {x, y, W, H};
         startX = x,
         startY = y;
-        startT = GetTime();
     }
 
     void update(float dt);

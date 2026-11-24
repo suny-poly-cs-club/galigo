@@ -1,9 +1,13 @@
 #include "snake.hpp"
 
+#include <cmath>
+
+
 Texture2D snakeTexture{};
 
 void Snake::update(float dt) {
-    // TODO
+    time += dt*1.1f;
+    body .y = 100.0f*std::sinf(time)+startY;
 }
 
 void Snake::draw() {
