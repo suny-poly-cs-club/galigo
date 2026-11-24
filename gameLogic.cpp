@@ -6,9 +6,11 @@
 #include <assets.h>
 #include "enemy.hpp"
 #include "snake.hpp"
+#include "player.h"
 
 Texture2D bgTexture{};
 Texture2D playerTexture{};
+Player player;
 
 static Texture2D exampleTexture;
 void init() {
@@ -59,10 +61,13 @@ void draw(float dt) {
 
     //draw the enemies
     drawEnemies();
-
+    //draw the player
+    player.Draw();
 
     //update the enemies
-    updateEnemies();
+    updateEnemies(dt);
+    //update the player
+    player.Update(dt);
 }
 
 void unload() {

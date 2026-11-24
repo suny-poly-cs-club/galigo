@@ -2,7 +2,7 @@
 
 Texture2D snakeTexture{};
 
-void Snake::update() {
+void Snake::update(float dt) {
     // TODO
 }
 

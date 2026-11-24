@@ -21,7 +21,7 @@ extern std::vector<Enemy> enemies;
 void addEnemy(Enemy e);
 
 /** Updates the enemies. */
-void updateEnemies();
+void updateEnemies(float dt);
 
 /** Draws the enemies. */
 void drawEnemies();

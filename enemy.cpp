@@ -6,9 +6,9 @@ void addEnemy(Enemy e) {
     enemies.push_back(e);
 }
 
-void updateEnemies() {
+void updateEnemies(float dt) {
     for (Enemy& enemy: enemies) {
-        std::visit([](auto& x){ x.update(); }, enemy);
+        std::visit([dt](auto& x){ x.update(dt); }, enemy);
     }
 }
 

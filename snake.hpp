@@ -20,7 +20,7 @@ struct Snake {
         startT = GetTime();
     }
 
-    void update();
+    void update(float dt);
 
     void draw();
 };
