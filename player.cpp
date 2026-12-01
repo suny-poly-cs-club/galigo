@@ -3,12 +3,16 @@
 #include <algorithm>
 #include "inputManager.hpp"
 
+Texture2D playerTexture{};
+
 Player::Player()
 {
     width = 50.0f;
     height = 30.0f;
     speed = 100.0f;
     position = { 50.0f, (GetScreenHeight() / 2.0f) - (height / 2.0f) };
+    body = {position.x,position.y,width,height};
+    health = 5;
 }
 
 void Player::Update(float deltaT)
@@ -44,10 +48,15 @@ void Player::Update(float deltaT)
 
     position.x = std::clamp(position.x, 0.0f, maxX);
     position.y = std::clamp(position.y, 0.0f, maxY);
+
+    // check for projectile hitbox, if yes decrease health by 1
+    if (health == 0)
+    {
+        //death animation and following sequence
+    }
 }
 
 void Player::Draw() const
 {
-    //placeholder rectangle until we have Texture2d sprite
-    DrawRectangleV(position, {width, height}, RED);
+    DrawTexturePro(playerTexture, {0,0,static_cast<float>(playerTexture.width)/3,static_cast<float>(playerTexture.height)},body, {0,0},0, WHITE);
 }

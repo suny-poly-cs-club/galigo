@@ -3,11 +3,15 @@
 #include <raylib.h>
 #include "inputManager.hpp"
 
+extern Texture2D playerTexture;
+
 class Player {
     Vector2 position;
+    Rectangle body;
     float width;
     float height;
     float speed;
+    int health;
 
 public:
     Player();

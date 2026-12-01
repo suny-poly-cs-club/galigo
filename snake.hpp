@@ -9,7 +9,6 @@ struct Snake {
     float startX;
     float startY;
     float time=0;
-
     static constexpr float W = 100.0;
     static constexpr float H = 100.0;
 
