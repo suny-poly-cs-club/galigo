@@ -1,4 +1,5 @@
 #pragma once
+#include "raylib.h"
 
 /**Initialize things, like graphics packs
  */
@@ -12,3 +13,5 @@ void draw(float dt);
 /**Unload things at the end of the program
  */
 void unload();
+
+extern Texture playerTexture;

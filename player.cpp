@@ -2,8 +2,7 @@
 #include "raymath.h"
 #include <algorithm>
 #include "inputManager.hpp"
-
-Texture2D playerTexture{};
+#include "gameLogic.hpp"
 
 Player::Player()
 {
