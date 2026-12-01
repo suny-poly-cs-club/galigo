@@ -13,3 +13,11 @@ void Snake::update(float dt) {
 void Snake::draw() {
     DrawTexturePro(snakeTexture,{0,0,static_cast<float>(snakeTexture.width)/3,static_cast<float>(snakeTexture.height)},body, {0,0},0, WHITE);
 }
+
+int Snake::getPoints() {
+    return 100;
+}
+
+bool Snake::damage([[maybe_unused]] int amount) {
+    return true;
+}

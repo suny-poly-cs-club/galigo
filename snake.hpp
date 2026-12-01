@@ -22,4 +22,11 @@ struct Snake {
     void update(float dt);
 
     void draw();
+
+    static int getPoints();
+    /**Inflict <amount> of damage on the enemy.
+     * @param amount The amount of damage to apply to the enemy
+     * @return true if the damage killed the enemy
+     */
+    static bool damage(int amount);
 };
