@@ -1,13 +1,10 @@
 #include "player.h"
-#include "raymath.h"
-#include <algorithm>
-#include "inputManager.hpp"
-#include "gameLogic.hpp"
+
 
 Player::Player()
 {
     width = 50.0f;
-    height = 30.0f;
+    height = 60.0f;
     speed = 100.0f;
     position = { 50.0f, (GetScreenHeight() / 2.0f) - (height / 2.0f) };
     body = {position.x,position.y,width,height};
@@ -20,16 +17,16 @@ void Player::Update(float deltaT)
 
     // if directionInput direction.x/y -= += 1.0f;
     if (controllerStickUp()){
-        direction.y -= 1.0f;
+        direction.y -= 2.0f;
     }
     if (controllerStickDown()){
-        direction.y += 1.0f;
+        direction.y += 2.0f;
     }
     if (controllerStickLeft()){
-        direction.x -= 1.0f;
+        direction.x -= 2.0f;
     }
     if (controllerStickRight()){
-        direction.x += 1.0f;
+        direction.x += 2.0f;
     }
 
     //prevent faster diagonal movement
@@ -40,6 +37,9 @@ void Player::Update(float deltaT)
     //movement
     position.x += direction.x * speed * deltaT;
     position.y += direction.y * speed * deltaT;
+
+    body.x = position.x;
+    body.y = position.y;
 
     //clamp to screen bounds (full vertical left quarter)
     float maxX = (GetScreenWidth() * 0.25f) - width;
@@ -57,5 +57,6 @@ void Player::Update(float deltaT)
 
 void Player::Draw() const
 {
-    DrawTexturePro(playerTexture, {0,0,static_cast<float>(playerTexture.width)/3,static_cast<float>(playerTexture.height)},body, {0,0},0, WHITE);
+    // i don't know what is going on someone please help
+    DrawTexturePro(playerTexture, {0,0,static_cast<float>(playerTexture.width),static_cast<float>(playerTexture.height)},body, position,90, WHITE);
 }

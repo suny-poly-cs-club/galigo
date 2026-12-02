@@ -2,6 +2,10 @@
 
 #include <raylib.h>
 #include "inputManager.hpp"
+#include "raymath.h"
+#include <algorithm>
+#include "gameLogic.hpp"
+#include "util.hpp"
 
 extern Texture2D playerTexture;
 
