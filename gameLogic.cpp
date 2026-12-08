@@ -14,6 +14,8 @@ Player player;
 std::vector<Projectile> projectiles;
 float fireCooldown = 0.0f;
 
+int points = 0;
+
 void init() {
     playerTexture = loadCompiledTexture(".png",Single_X_Wing_png_data, Single_X_Wing_png_size);
     int area = BG_W * BG_H;
@@ -110,6 +112,7 @@ void draw(float dt) {
                     remove = true;
                     //apply damage to the entity
                     if (en.damage(10)) {//TODO projectile specific damage
+                        points += en.getPoints();
                         //remove the entity if it died
                         return true;
                     }
