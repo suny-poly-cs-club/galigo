@@ -62,7 +62,6 @@ void draw(float dt) {
     bgScroll -= (int)bgScroll; //keep in [0,1) so precision never degrades
     float srcX = bgScroll * BG_W;
     DrawTexturePro(bgTexture, {srcX, 0, BG_W, BG_H}, {0, 0, (float)GetScreenWidth(), (float)GetScreenHeight()}, {0, 0}, 0.0, WHITE);
-    DrawTexturePro(playerTexture, {0, 0, (float)playerTexture.width, (float)playerTexture.height}, {100, 100, 50, 50}, {0, 0}, 90.0, WHITE);
 
 
     //draw the enemies
