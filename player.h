@@ -5,7 +5,6 @@
 #include "raymath.h"
 #include <algorithm>
 #include <format>
-
 #include "gameLogic.hpp"
 #include "util.hpp"
 #include <vector>
