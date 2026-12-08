@@ -12,9 +12,7 @@ Texture2D bgTexture{};
 Texture2D playerTexture{};
 Player player;
 
-static Texture2D exampleTexture;
 void init() {
-    exampleTexture = loadCompiledTexture(".png",example_png_data, example_png_size);
     playerTexture = loadCompiledTexture(".png",Single_X_Wing_png_data, Single_X_Wing_png_size);
     int area = BG_W * BG_H;
     Color* pixels = (Color*)MemAlloc(area * sizeof(Color));
@@ -62,7 +60,6 @@ void draw(float dt) {
     bgScroll -= (int)bgScroll; //keep in [0,1) so precision never degrades
     float srcX = bgScroll * BG_W;
     DrawTexturePro(bgTexture, {srcX, 0, BG_W, BG_H}, {0, 0, (float)GetScreenWidth(), (float)GetScreenHeight()}, {0, 0}, 0.0, WHITE);
-    DrawTexturePro(playerTexture, {0, 0, (float)playerTexture.width, (float)playerTexture.height}, {100, 100, 50, 50}, {0, 0}, 90.0, WHITE);
 
 
     //draw the enemies
@@ -77,7 +74,6 @@ void draw(float dt) {
 }
 
 void unload() {
-    UnloadTexture(exampleTexture);
     UnloadTexture(bgTexture);
     UnloadTexture(playerTexture);
     UnloadTexture(snakeTexture);

@@ -76,7 +76,9 @@ add_executable(galigo main.cpp inputManager.cpp ${ASSET_OUTPUT_SOURCE}
         player.cpp
         player.h
         util.cpp
-        util.hpp)
+        util.hpp
+        projectile.cpp
+        projectile.h)
 
 if(DIABLE_SDL)
     target_compile_definitions(galigo PRIVATE DONT_USE_SDL)

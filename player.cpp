@@ -1,13 +1,10 @@
 #include "player.h"
-#include "raymath.h"
-#include <algorithm>
-#include "inputManager.hpp"
-#include "gameLogic.hpp"
+
 
 Player::Player()
 {
     width = 50.0f;
-    height = 30.0f;
+    height = 60.0f;
     speed = 100.0f;
     position = { 50.0f, (GetScreenHeight() / 2.0f) - (height / 2.0f) };
     body = {position.x,position.y,width,height};
@@ -20,16 +17,16 @@ void Player::Update(float deltaT)
 
     // if directionInput direction.x/y -= += 1.0f;
     if (controllerStickUp()){
-        direction.y -= 1.0f;
+        direction.y -= 2.0f;
     }
     if (controllerStickDown()){
-        direction.y += 1.0f;
+        direction.y += 2.0f;
     }
     if (controllerStickLeft()){
-        direction.x -= 1.0f;
+        direction.x -= 2.0f;
     }
     if (controllerStickRight()){
-        direction.x += 1.0f;
+        direction.x += 2.0f;
     }
 
     //prevent faster diagonal movement
@@ -48,14 +45,34 @@ void Player::Update(float deltaT)
     position.x = std::clamp(position.x, 0.0f, maxX);
     position.y = std::clamp(position.y, 0.0f, maxY);
 
+    body.x = position.x;
+    body.y = position.y;
+
     // check for projectile hitbox, if yes decrease health by 1
     if (health == 0)
     {
         //death animation and following sequence
     }
+
+    if (controllerButtonA()) {
+        projectiles.push_back({{position.x + width, position.y + height / 2.0f}});
+    }
+
+    for (auto& projectile : projectiles) {
+        projectile.Update(deltaT);
+    }
+
+    std::erase_if(projectiles, [](const Projectile& p) {
+        return p.IsOffScreen();
+    });
 }
 
 void Player::Draw() const
 {
-    DrawTexturePro(playerTexture, {0,0,static_cast<float>(playerTexture.width)/3,static_cast<float>(playerTexture.height)},body, {0,0},0, WHITE);
+    // i don't know what is going on someone please help
+    DrawTexturePro(playerTexture, {0,0,static_cast<float>(playerTexture.width),static_cast<float>(playerTexture.height)},body, {0,0},90, WHITE);
+    for (const auto& projectile : projectiles)
+    {
+        projectile.Draw();
+    }
 }
