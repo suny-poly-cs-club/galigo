@@ -5,7 +5,7 @@ Player::Player()
 {
     width = 50.0f;
     height = 60.0f;
-    speed = 100.0f;
+    speed = 150.0f;
     position = { 50.0f, (GetScreenHeight() / 2.0f) - (height / 2.0f) };
     body = {position.x,position.y,width,height};
     health = 5;
@@ -13,36 +13,36 @@ Player::Player()
 
 void Player::Update(float deltaT)
 {
+    // Count down until the player can fire again.
+    fireCooldown = std::max(0.0f, fireCooldown - deltaT);
+
     Vector2 direction = { 0.0f, 0.0f };
 
     // if directionInput direction.x/y -= += 1.0f;
     if (controllerStickUp()){
-        direction.y -= 2.0f;
+        direction.y -= 5.0f;
     }
     if (controllerStickDown()){
-        direction.y += 2.0f;
+        direction.y += 5.0f;
     }
     if (controllerStickLeft()){
-        direction.x -= 2.0f;
+        direction.x -= 5.0f;
     }
     if (controllerStickRight()){
-        direction.x += 2.0f;
+        direction.x += 5.0f;
     }
 
-    //prevent faster diagonal movement
-    if (direction.x != 0.0f || direction.y != 0.0f) {
-        direction = Vector2Normalize(direction);
-    }
 
     //movement
     position.x += direction.x * speed * deltaT;
     position.y += direction.y * speed * deltaT;
 
     //clamp to screen bounds (full vertical left quarter)
-    float maxX = (GetScreenWidth() * 0.25f) - width;
-    float maxY = GetScreenHeight() - height;
+    float maxX = (1280 / 4) - width;
+    float maxY = 1024 - height;
+    float minX = 0 + width;
 
-    position.x = std::clamp(position.x, 0.0f, maxX);
+    position.x = std::clamp(position.x, minX, maxX);
     position.y = std::clamp(position.y, 0.0f, maxY);
 
     body.x = position.x;
@@ -54,8 +54,10 @@ void Player::Update(float deltaT)
         //death animation and following sequence
     }
 
-    if (controllerButtonA()) {
+    constexpr float secondsBetweenShots = 0.25f;
+    if (controllerButtonA() && fireCooldown <= 0.0f) {
         projectiles.push_back({{position.x + width, position.y + height / 2.0f}});
+        fireCooldown = secondsBetweenShots;
     }
 
     for (auto& projectile : projectiles) {

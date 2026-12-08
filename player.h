@@ -19,6 +19,7 @@ class Player {
     float width;
     float height;
     float speed;
+    float fireCooldown = 0.0f;
     int health;
     std::vector<Projectile> projectiles;
 
