@@ -58,5 +58,5 @@ void Player::Update(float deltaT)
 void Player::Draw() const
 {
     // i don't know what is going on someone please help
-    DrawTexturePro(playerTexture, {0,0,static_cast<float>(playerTexture.width),static_cast<float>(playerTexture.height)},body, position,90, WHITE);
+    DrawTexturePro(playerTexture, {0,0,static_cast<float>(playerTexture.width),static_cast<float>(playerTexture.height)},body, {0,0},90, WHITE);
 }
