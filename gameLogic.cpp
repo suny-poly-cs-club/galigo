@@ -74,7 +74,7 @@ void draw(float dt) {
 
 
     //1280x1024
-    DrawRectangleLines(-1,-1,1282,1026,YELLOW);
+    DrawRectangleLines(-1,-1,SCREEN_WIDTH,SCREEN_HEIGHT,YELLOW);
 }
 
 void unload() {
