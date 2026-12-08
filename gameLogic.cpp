@@ -71,6 +71,10 @@ void draw(float dt) {
     updateEnemies(dt);
     //update the player
     player.Update(dt);
+
+
+    //1280x1024
+    DrawRectangleLines(-1,-1,1282,1026,YELLOW);
 }
 
 void unload() {
