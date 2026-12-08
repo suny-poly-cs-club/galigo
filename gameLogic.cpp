@@ -12,9 +12,7 @@ Texture2D bgTexture{};
 Texture2D playerTexture{};
 Player player;
 
-static Texture2D exampleTexture;
 void init() {
-    exampleTexture = loadCompiledTexture(".png",example_png_data, example_png_size);
     playerTexture = loadCompiledTexture(".png",Single_X_Wing_png_data, Single_X_Wing_png_size);
     int area = BG_W * BG_H;
     Color* pixels = (Color*)MemAlloc(area * sizeof(Color));
@@ -76,7 +74,6 @@ void draw(float dt) {
 }
 
 void unload() {
-    UnloadTexture(exampleTexture);
     UnloadTexture(bgTexture);
     UnloadTexture(playerTexture);
     UnloadTexture(snakeTexture);
