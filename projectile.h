@@ -6,6 +6,7 @@ struct Projectile {
     float speed = 500.0f;
 
     void Update(float dt) { position.x += speed * dt; }
+    void enemyUpdate(float dt) { position.x -= speed * dt; }
 
     void Draw() const {
         DrawCircleV(position, 5.0f, YELLOW);
