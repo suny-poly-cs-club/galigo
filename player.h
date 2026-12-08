@@ -19,9 +19,7 @@ class Player {
     float width;
     float height;
     float speed;
-    float fireCooldown = 0.0f;
     int health;
-    std::vector<Projectile> projectiles;
 
 public:
     Player();
@@ -31,5 +29,7 @@ public:
     void Draw() const;
 
     // Getter so bullets/enemies know where the player is
-    Vector2 GetPosition() const { return position; }
+    [[nodiscard]] Vector2 GetPosition() const { return position; }
+
+    [[nodiscard]] Rectangle getHitbox() const { return body; }
 };

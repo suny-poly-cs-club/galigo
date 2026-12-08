@@ -1,6 +1,8 @@
 #pragma once
 #include <raylib.h>
 
+#include "util.hpp"
+
 struct Projectile {
     Vector2 position;
     float speed = 500.0f;
@@ -12,7 +14,7 @@ struct Projectile {
     }
 
     bool IsOffScreen() const {
-        return position.x > GetScreenWidth();
+        return position.x > SCREEN_WIDTH;
     }
 
     Rectangle GetHitbox() const

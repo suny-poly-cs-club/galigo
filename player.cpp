@@ -13,8 +13,6 @@ Player::Player()
 
 void Player::Update(float deltaT)
 {
-    // Count down until the player can fire again.
-    fireCooldown = std::max(0.0f, fireCooldown - deltaT);
 
     Vector2 direction = { 0.0f, 0.0f };
 
@@ -53,28 +51,10 @@ void Player::Update(float deltaT)
     {
         //death animation and following sequence
     }
-
-    constexpr float secondsBetweenShots = 0.25f;
-    if (controllerButtonA() && fireCooldown <= 0.0f) {
-        projectiles.push_back({{position.x + width, position.y + height / 2.0f}});
-        fireCooldown = secondsBetweenShots;
-    }
-
-    for (auto& projectile : projectiles) {
-        projectile.Update(deltaT);
-    }
-
-    std::erase_if(projectiles, [](const Projectile& p) {
-        return p.IsOffScreen();
-    });
 }
 
 void Player::Draw() const
 {
-    // i don't know what is going on someone please help
+    //draw the player texture at the correct spot
     DrawTexturePro(playerTexture, {0,0,static_cast<float>(playerTexture.width),static_cast<float>(playerTexture.height)},body, {0,0},90, WHITE);
-    for (const auto& projectile : projectiles)
-    {
-        projectile.Draw();
-    }
 }

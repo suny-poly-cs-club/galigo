@@ -11,6 +11,8 @@
 Texture2D bgTexture{};
 Texture2D playerTexture{};
 Player player;
+std::vector<Projectile> projectiles;
+float fireCooldown = 0.0f;
 
 void init() {
     playerTexture = loadCompiledTexture(".png",Single_X_Wing_png_data, Single_X_Wing_png_size);
@@ -66,15 +68,62 @@ void draw(float dt) {
     drawEnemies();
     //draw the player
     player.Draw();
+    //draw projectiles
+    for (const auto& projectile : projectiles)
+    {
+        projectile.Draw();
+    }
 
     //update the enemies
     updateEnemies(dt);
     //update the player
     player.Update(dt);
 
+    // Count down until the player can fire again.
+    fireCooldown = std::max(0.0f, fireCooldown - dt);
+    Rectangle playerBox = player.getHitbox();
+
+    //fire a new projectile if we can
+    constexpr float secondsBetweenShots = 0.25f;
+    if (controllerButtonA() && fireCooldown <= 0.0f) {
+        projectiles.push_back({{playerBox.x + playerBox.width, playerBox.y + playerBox.height / 2.0f}});
+        fireCooldown = secondsBetweenShots;
+    }
+
+    //update projectiles
+    for (auto& projectile : projectiles) {
+        projectile.Update(dt);
+    }
+
+    //remove projectiles that are off screen
+    std::erase_if(projectiles, [](const Projectile& p) {
+        return p.IsOffScreen();
+    });
+
+    std::erase_if(projectiles, [](const Projectile& p) {
+       bool remove = false;
+        std::erase_if(enemies, [&remove, p](const Enemy &e) {
+            return std::visit([&remove, p](auto &en) {
+                if (en.body ^ p.GetHitbox()) {
+                    //if the projectile collides with the entity
+                    //remove the projectile
+                    remove = true;
+                    //apply damage to the entity
+                    if (en.damage(10)) {//TODO projectile specific damage
+                        //remove the entity if it died
+                        return true;
+                    }
+                }
+                return false;
+            },e);
+
+        });
+        return remove;
+    });
+
 
     //1280x1024
-    DrawRectangleLines(-1,-1,SCREEN_WIDTH,SCREEN_HEIGHT,YELLOW);
+    DrawRectangleLines(-1,-1,SCREEN_WIDTH+2,SCREEN_HEIGHT+2,YELLOW);
 }
 
 void unload() {
