@@ -38,9 +38,6 @@ void Player::Update(float deltaT)
     position.x += direction.x * speed * deltaT;
     position.y += direction.y * speed * deltaT;
 
-    body.x = position.x;
-    body.y = position.y;
-
     //clamp to screen bounds (full vertical left quarter)
     float maxX = (GetScreenWidth() * 0.25f) - width;
     float maxY = GetScreenHeight() - height;
@@ -48,15 +45,34 @@ void Player::Update(float deltaT)
     position.x = std::clamp(position.x, 0.0f, maxX);
     position.y = std::clamp(position.y, 0.0f, maxY);
 
+    body.x = position.x;
+    body.y = position.y;
+
     // check for projectile hitbox, if yes decrease health by 1
     if (health == 0)
     {
         //death animation and following sequence
     }
+
+    if (controllerButtonA()) {
+        projectiles.push_back({{position.x + width, position.y + height / 2.0f}});
+    }
+
+    for (auto& projectile : projectiles) {
+        projectile.Update(deltaT);
+    }
+
+    std::erase_if(projectiles, [](const Projectile& p) {
+        return p.IsOffScreen();
+    });
 }
 
 void Player::Draw() const
 {
     // i don't know what is going on someone please help
     DrawTexturePro(playerTexture, {0,0,static_cast<float>(playerTexture.width),static_cast<float>(playerTexture.height)},body, {0,0},90, WHITE);
+    for (const auto& projectile : projectiles)
+    {
+        projectile.Draw();
+    }
 }
